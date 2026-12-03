@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CHAINBREAKER — Last-Letter Word Duel</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div class="brand">⛓️ CHAINBREAKER <span class="sub">LAST-LETTER WORD DUEL</span></div>
+    <div class="topstat"><label>ROUND</label><b id="hud-round">1 / 7</b><span id="hud-round-name">WARM-UP</span></div>
+    <div class="topstat"><label>SCORE</label><b id="hud-score">0</b><span>BEST <span id="hud-best">0</span></span></div>
+    <div class="topstat"><label>HEARTS</label><b id="hud-hearts">♥♥♥</b><span id="hud-strikes">strikes 0/3</span></div>
+    <div class="timerwrap"><label>TIME <span id="hud-time">45</span>s</label><div class="timerbar"><div id="hud-timer-fill"></div></div></div>
+  </header>
+
+  <main id="board">
+    <section id="play-col">
+      <div id="chain-card">
+        <div class="chain-head">
+          <div><label>THE CHAIN — YOUR WORD MUST START WITH</label>
+          <div id="req-letter">A</div>
+          <div id="req-note">any word starting with A</div></div>
+          <div class="combo-box"><label>COMBO</label><b id="hud-combo">×1.0</b><span id="hud-combo-note">0 in a row</span></div>
+        </div>
+        <div id="last-word-row"><label>LAST WORD IN THE CHAIN</label><div id="last-word-tiles"></div><div id="last-word-by"></div></div>
+        <div id="input-row">
+          <input id="word-input" type="text" maxlength="12" autocomplete="off" autocapitalize="characters"
+                 placeholder="TYPE A WORD…" aria-label="Type your word">
+          <button id="btn-play">PLAY ⏎</button>
+        </div>
+        <div id="feedback" class="ok">Welcome, breaker. Type a word and press Enter.</div>
+        <div id="key-row">
+          <span class="chip" id="chip-key">🔑 KEY LETTER <b>E</b> · +50% &amp; +3s</span>
+          <span class="chip" id="chip-min">MIN LENGTH <b>3</b></span>
+          <span class="chip" id="chip-wild">WILD: words ending Q·X·Z·J free the next letter</span>
+        </div>
+        <div id="keyboard"></div>
+      </div>
+      <div id="history-card">
+        <label>CHAIN HISTORY — LAST 8 PLAYS</label>
+        <ol id="history"></ol>
+      </div>
+    </section>
+
+    <aside id="side-col">
+      <div class="panel" id="rival-panel">
+        <div class="panel-head">🤖 RIVAL — LEXI <span id="lexi-mood">is thinking…</span></div>
+        <div class="race">
+          <div class="race-row"><span>YOU</span><div class="racebar"><div id="race-you"></div></div><b id="race-you-num">0</b></div>
+          <div class="race-row"><span>LEXI</span><div class="racebar"><div id="race-lexi"></div></div><b id="race-lexi-num">0</b></div>
+          <div class="race-target">🎯 ROUND TARGET <b id="race-target">120</b> — first to reach it takes the round</div>
+        </div>
+        <div id="lexi-last">Lexi has not played yet.</div>
+      </div>
+      <div class="panel" id="goals-panel">
+        <div class="panel-head">🏆 HOW TO WIN / LOSE</div>
+        <ul id="goals-list">
+          <li><b>WIN</b> — clear all 7 rounds: reach each round target before Lexi does.</li>
+          <li><b>LOSE</b> — time runs out, or Lexi hits the target first, or all 3 hearts are gone.</li>
+          <li><b>HEART LOST</b> — Lexi wins a round, time expires, or 3 bad words in a row.</li>
+          <li><b>CHAIN</b> — every word starts with the last letter of the previous word.</li>
+          <li><b>KEY LETTER</b> — a word holding it scores +50% and +3 seconds.</li>
+          <li><b>WILD</b> — a word ending Q, X, Z or J frees the next word to start with ANY letter.</li>
+        </ul>
+      </div>
+      <div class="panel" id="rounds-panel">
+        <div class="panel-head">🗺️ THE 7 ROUNDS</div>
+        <ol id="rounds-list"></ol>
+      </div>
+      <div class="panel" id="rules-panel">
+        <div class="panel-head">📜 RULES IN ONE BREATH</div>
+        <p>Lexi plays after every word you play — same chain, same letters.
+        Longer words and rare letters (J Q X Z) score more. Valid word: +5s.
+        Bad word (wrong letter, too short, not in the book, already used):
+        a strike. 3 strikes = a heart. <b>Keys:</b> type + Enter to play,
+        Esc pause, R restart.</p>
+      </div>
+    </aside>
+  </main>
+
+  <footer id="bottombar">
+    <span>⌨️ Type + Enter · 🖱️ click the letter keys · <b>Esc</b> pause · <b>R</b> restart</span>
+    <span id="foot-status">Round 1 — Warm-Up · target 120 · Lexi answers every 6.0s</span>
+  </footer>
+
+  <div id="overlay" class="hidden">
+    <div id="overlay-card">
+      <h1 id="overlay-title">CHAINBREAKER</h1>
+      <p id="overlay-sub">A last-letter word duel against Lexi, the rival who never sleeps.</p>
+      <div id="overlay-body"></div>
+      <button id="overlay-btn">START ROUND 1</button>
+      <p class="overlay-hint">Type words with your keyboard, or click the letter keys. Enter plays a word.</p>
+    </div>
+  </div>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
